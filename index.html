@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엉클만세 카드뉴스 템플릿</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 60px 20px;
+    gap: 40px;
+  }
+  .logo { color: rgba(255,255,255,0.4); font-size: 13px; font-weight: 700; letter-spacing: 3px; }
+  h1 { color: #fff; font-size: 28px; font-weight: 800; text-align: center; line-height: 1.4; }
+  p { color: rgba(255,255,255,0.4); font-size: 14px; text-align: center; line-height: 1.6; }
+  .cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 32px;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: #444; transform: translateY(-4px); }
+  .card.a { border-top: 3px solid #0f3460; }
+  .card.b { border-top: 3px solid #f0b429; }
+  .card .tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+  .card.a .tag { background: rgba(15,52,96,0.3); color: #a8d8ea; }
+  .card.b .tag { background: rgba(240,180,41,0.15); color: #f0b429; }
+  .card .title { color: #fff; font-size: 18px; font-weight: 800; line-height: 1.4; }
+  .card .desc { color: rgba(255,255,255,0.4); font-size: 13px; line-height: 1.6; flex: 1; }
+  .card .btn {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 0;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .card.a .btn { background: #0f3460; color: #a8d8ea; }
+  .card.b .btn { background: #f0b429; color: #111; }
+  .footer { color: rgba(255,255,255,0.2); font-size: 12px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="logo">UNCLE MANSE</div>
+  <h1>카드뉴스 템플릿</h1>
+  <p>아래 템플릿을 선택해서 디자인 가이드를 확인하세요</p>
+
+  <div class="cards">
+    <a href="templateA_입주민용.html" class="card a">
+      <div class="tag">TEMPLATE A</div>
+      <div class="title">입주민용<br>정보 카드</div>
+      <div class="desc">파주 생활정보, 건강·의료, 육아·교육 등 입주민 대상 정보성 카드뉴스 템플릿</div>
+      <div class="btn">템플릿 보기 →</div>
+    </a>
+    <a href="templateB_광고주용.html" class="card b">
+      <div class="tag">TEMPLATE B</div>
+      <div class="title">광고주용<br>사례 카드</div>
+      <div class="desc">광고 집행 사례, 효과 증명, 무료 상담 CTA 등 광고주 대상 사례 카드뉴스 템플릿</div>
+      <div class="btn">템플릿 보기 →</div>
+    </a>
+  </div>
+
+  <div class="footer">unclemanse.com</div>
+</body>
+</html>

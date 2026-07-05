@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엉클만세 카드뉴스 — Template A 입주민용</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    gap: 20px;
+  }
+
+  h1 {
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .slide-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .slide-label {
+    color: #666;
+    font-size: 12px;
+    writing-mode: vertical-rl;
+    letter-spacing: 1px;
+  }
+
+  /* 인스타그램 1:1 정사각형 */
+  .card {
+    width: 540px;
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+  }
+
+  /* ─── SLIDE 1: 표지 ─── */
+  .slide-1 {
+    background: linear-gradient(145deg, #0f3460 0%, #16213e 60%, #0f3460 100%);
+  }
+
+  .slide-1 .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .slide-1 .c1 { width: 400px; height: 400px; background: #e8f4f8; top: -100px; right: -100px; }
+  .slide-1 .c2 { width: 250px; height: 250px; background: #e8f4f8; bottom: -50px; left: -50px; }
+
+  .slide-1 .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px;
+  }
+
+  .slide-1 .tag {
+    display: inline-block;
+    background: rgba(232,244,248,0.15);
+    border: 1px solid rgba(232,244,248,0.3);
+    color: #a8d8ea;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  .slide-1 .main-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide-1 .main-title {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.3;
+    word-break: keep-all;
+    margin-bottom: 16px;
+  }
+
+  .slide-1 .sub-title {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .slide-1 .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-mark {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  .slide-1 .dot-row {
+    display: flex;
+    gap: 6px;
+  }
+  .slide-1 .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+  }
+  .slide-1 .dot.active { background: #a8d8ea; }
+
+  /* ─── SLIDE 2~4: 본문 ─── */
+  .slide-body {
+    background: #f7f9fc;
+  }
+
+  .slide-body .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0f3460, #a8d8ea);
+  }
+
+  .slide-body .content {
+    position: absolute;
+    inset: 0;
+    padding: 44px 36px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-body .num-badge {
+    width: 44px; height: 44px;
+    background: #0f3460;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .slide-body .sub-head {
+    color: #0f3460;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    word-break: keep-all;
+    flex-shrink: 0;
+  }
+
+  .slide-body .body-text {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.75;
+    word-break: keep-all;
+    flex: 1;
+  }
+
+  .slide-body .icon-area {
+    height: 100px;
+    background: linear-gradient(135deg, #e8f4f8, #d0e8f0);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    flex-shrink: 0;
+  }
+
+  .slide-body .icon-placeholder {
+    font-size: 40px;
+    opacity: 0.6;
+  }
+
+  .slide-body .bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    flex-shrink: 0;
+  }
+
+  .slide-body .page-num {
+    color: #bbb;
+    font-size: 11px;
+  }
+
+  .slide-body .logo-sm {
+    font-size: 11px;
+    font-weight: 700;
+    color: #bbb;
+    letter-spacing: 1px;
+  }
+
+  /* ─── SLIDE 5: CTA ─── */
+  .slide-cta {
+    background: linear-gradient(145deg, #0f3460 0%, #16213e 100%);
+  }
+
+  .slide-cta .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    gap: 20px;
+  }
+
+  .slide-cta .cta-tag {
+    background: rgba(168,216,234,0.2);
+    border: 1px solid rgba(168,216,234,0.4);
+    color: #a8d8ea;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .slide-cta .cta-title {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  .slide-cta .cta-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .slide-cta .cta-btn {
+    background: #a8d8ea;
+    color: #0f3460;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px 32px;
+    border-radius: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  .slide-cta .cta-link {
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .slide-cta .logo-bottom {
+    position: absolute;
+    bottom: 28px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* 범례 */
+  .legend {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.8;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 580px;
+    width: 100%;
+  }
+  .legend strong { color: #a8d8ea; }
+</style>
+</head>
+<body>
+
+<h1>TEMPLATE A — 입주민용 "정보 카드"</h1>
+
+<!-- SLIDE 1: 표지 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 1 · 표지</span>
+  <div class="card slide-1">
+    <div class="bg-circle c1"></div>
+    <div class="bg-circle c2"></div>
+    <div class="content">
+      <div class="tag"># 파주생활정보</div>
+      <div class="main-text">
+        <div class="main-title">여름에 꼭 알아야 할<br>이비인후과 이용 팁<br>3가지</div>
+        <div class="sub-title">파주 아파트 주민을 위한<br>건강 생활 정보</div>
+      </div>
+      <div class="logo-area">
+        <span class="logo-mark">UNCLE MANSE</span>
+        <div class="dot-row">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: 본문 1 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 2 · 본문</span>
+  <div class="card slide-body">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="num-badge">1</div>
+      <div class="sub-head">여름철 코 건강,<br>냉방병이 주범입니다</div>
+      <div class="body-text">
+        에어컨 찬바람에 장시간 노출되면 코 점막이 건조해져 세균 번식이 쉬워집니다. 실내외 온도차 5℃ 이내 유지가 핵심입니다.
+      </div>
+      <div class="icon-area">
+        <div class="icon-placeholder">🌡️</div>
+      </div>
+      <div class="bottom-bar">
+        <span class="page-num">2 / 5</span>
+        <span class="logo-sm">UNCLE MANSE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: 본문 2 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 3 · 본문</span>
+  <div class="card slide-body">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="num-badge">2</div>
+      <div class="sub-head">이럴 때는 바로<br>병원에 가세요</div>
+      <div class="body-text">
+        콧물이 노란색·녹색으로 변하거나, 귀에 통증이 3일 이상 지속된다면 급성 중이염을 의심해야 합니다. 자가 치료보다 빠른 진료가 중요합니다.
+      </div>
+      <div class="icon-area">
+        <div class="icon-placeholder">🏥</div>
+      </div>
+      <div class="bottom-bar">
+        <span class="page-num">3 / 5</span>
+        <span class="logo-sm">UNCLE MANSE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: 본문 3 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 4 · 본문</span>
+  <div class="card slide-body">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="num-badge">3</div>
+      <div class="sub-head">파주 단지 주변<br>이비인후과 이용 팁</div>
+      <div class="body-text">
+        오전 9~11시가 대기시간이 가장 짧습니다. 초진 시에는 건강보험증 지참을 잊지 마세요. 아이는 성인보다 진행이 빠르므로 증상 초기에 방문하세요.
+      </div>
+      <div class="icon-area">
+        <div class="icon-placeholder">📍</div>
+      </div>
+      <div class="bottom-bar">
+        <span class="page-num">4 / 5</span>
+        <span class="logo-sm">UNCLE MANSE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: CTA -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 5 · CTA</span>
+  <div class="card slide-cta">
+    <div class="content">
+      <div class="cta-tag">MORE INFO</div>
+      <div class="cta-title">자세한 내용은<br>블로그에서 확인하세요</div>
+      <div class="cta-sub">파주 아파트 주민을 위한<br>생활 정보를 꾸준히 올리고 있어요</div>
+      <div class="cta-btn">프로필 링크 클릭 →</div>
+      <div class="cta-link">unclemanse.com</div>
+    </div>
+    <div class="logo-bottom">UNCLE MANSE</div>
+  </div>
+</div>
+
+<div class="legend">
+  <strong>디자이너 가이드</strong><br>
+  · 슬라이드 크기: 1080 × 1080 px (인스타 정사각형)<br>
+  · 메인 컬러: #0F3460 (딥 네이비) / 포인트: #A8D8EA (스카이블루)<br>
+  · 폰트: 제목 800 Bold / 본문 400 Regular<br>
+  · 아이콘 영역: 실제 현장 사진 or 일러스트로 교체<br>
+  · 카테고리 태그: 포스팅 주제에 따라 변경 (#파주육아 #파주맛집 등)<br>
+  · 슬라이드 수: 콘텐츠에 따라 3~6장 조절 가능
+</div>
+
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엉클만세 카드뉴스 — Template B 광고주용</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    gap: 20px;
+  }
+
+  h1 {
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .slide-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .slide-label {
+    color: #555;
+    font-size: 12px;
+    writing-mode: vertical-rl;
+    letter-spacing: 1px;
+  }
+
+  .card {
+    width: 540px;
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+
+  /* ─── SLIDE 1: 표지 ─── */
+  .slide-1 {
+    background: #111;
+  }
+
+  .slide-1 .accent-line {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #f0b429, #e07b00);
+  }
+
+  .slide-1 .content {
+    position: absolute;
+    inset: 0;
+    padding: 40px 40px 40px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .slide-1 .tag {
+    display: inline-block;
+    background: rgba(240,180,41,0.15);
+    border: 1px solid rgba(240,180,41,0.4);
+    color: #f0b429;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  .slide-1 .main-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .slide-1 .eyebrow {
+    color: #f0b429;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .slide-1 .main-title {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .slide-1 .highlight {
+    color: #f0b429;
+  }
+
+  .slide-1 .sub-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .slide-1 .bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-mark {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+  }
+
+  .dot-row { display: flex; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+  .dot.active { background: #f0b429; }
+
+  /* ─── SLIDE 2: 문제 ─── */
+  .slide-problem {
+    background: #f5f5f0;
+  }
+
+  .slide-problem .content {
+    position: absolute;
+    inset: 0;
+    padding: 44px 40px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-problem .prob-tag {
+    color: #999;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .slide-problem .prob-title {
+    color: #111;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 24px;
+    word-break: keep-all;
+  }
+
+  .slide-problem .prob-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .prob-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 3px solid #e0d9c8;
+  }
+
+  .prob-item .q-mark {
+    color: #ccc;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .prob-item .q-text {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .slide-problem .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .page-num { color: #bbb; font-size: 11px; }
+  .logo-sm { font-size: 11px; font-weight: 700; color: #bbb; letter-spacing: 1px; }
+
+  /* ─── SLIDE 3: 솔루션 ─── */
+  .slide-solution {
+    background: #0f3460;
+  }
+
+  .slide-solution .content {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-solution .sol-tag {
+    color: rgba(240,180,41,0.8);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .slide-solution .sol-title {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 24px;
+    word-break: keep-all;
+  }
+
+  .slide-solution .photo-area {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .photo-area .photo-label {
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .photo-area .photo-icon {
+    font-size: 36px;
+    opacity: 0.4;
+  }
+
+  .slide-solution .stats-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: rgba(240,180,41,0.12);
+    border: 1px solid rgba(240,180,41,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    color: #f0b429;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-box .stat-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  /* ─── SLIDE 4: 결과 ─── */
+  .slide-result {
+    background: #fff;
+  }
+
+  .slide-result .gold-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #f0b429, #e07b00);
+  }
+
+  .slide-result .content {
+    position: absolute;
+    inset: 0;
+    padding: 44px 40px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-result .res-tag {
+    color: #f0b429;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .slide-result .res-title {
+    color: #111;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    word-break: keep-all;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .result-item {
+    background: #f7f9fc;
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .result-item .r-label {
+    color: #999;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .result-item .r-num {
+    color: #0f3460;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .result-item .r-unit {
+    color: #aaa;
+    font-size: 12px;
+  }
+
+  .result-item.highlight-box {
+    background: #0f3460;
+    grid-column: 1 / -1;
+  }
+
+  .result-item.highlight-box .r-label { color: rgba(255,255,255,0.5); }
+  .result-item.highlight-box .r-num { color: #f0b429; font-size: 22px; }
+  .result-item.highlight-box .r-unit { color: rgba(255,255,255,0.4); }
+
+  .slide-result .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  /* ─── SLIDE 5: CTA ─── */
+  .slide-cta {
+    background: #111;
+  }
+
+  .slide-cta .gold-corner {
+    position: absolute;
+    top: 0; right: 0;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at top right, rgba(240,180,41,0.2), transparent 70%);
+  }
+
+  .slide-cta .content {
+    position: absolute;
+    inset: 0;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .slide-cta .cta-top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .slide-cta .cta-tag {
+    display: inline-block;
+    background: rgba(240,180,41,0.15);
+    border: 1px solid rgba(240,180,41,0.4);
+    color: #f0b429;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  .slide-cta .cta-title {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+
+  .slide-cta .cta-sub {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .slide-cta .cta-mid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+
+  .cta-contact-item .ic {
+    width: 28px; height: 28px;
+    background: rgba(240,180,41,0.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .slide-cta .cta-btn {
+    background: #f0b429;
+    color: #111;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .slide-cta .logo-bottom {
+    color: rgba(255,255,255,0.2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: right;
+  }
+
+  /* 범례 */
+  .legend {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.8;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 580px;
+    width: 100%;
+  }
+  .legend strong { color: #f0b429; }
+</style>
+</head>
+<body>
+
+<h1>TEMPLATE B — 광고주용 "사례 카드"</h1>
+
+<!-- SLIDE 1: 표지 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 1 · 표지</span>
+  <div class="card slide-1">
+    <div class="accent-line"></div>
+    <div class="content">
+      <div class="tag"># 광고사례</div>
+      <div class="main-text">
+        <div class="eyebrow">CASE STUDY</div>
+        <div class="main-title">이비인후과<br>단지 광고 <span class="highlight">한 달</span><br>결과 공개</div>
+        <div class="sub-title">파주 운정 | 8개 단지 511곳 설치</div>
+      </div>
+      <div class="bottom-row">
+        <span class="logo-mark">UNCLE MANSE</span>
+        <div class="dot-row">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: 문제 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 2 · 문제</span>
+  <div class="card slide-problem">
+    <div class="content">
+      <div class="prob-tag">BEFORE · 광고 전 고민</div>
+      <div class="prob-title">이런 고민<br>있으셨나요?</div>
+      <div class="prob-items">
+        <div class="prob-item">
+          <div class="q-mark">?</div>
+          <div class="q-text">온라인 광고를 해봤는데 클릭만 되고 실제 환자는 안 와요</div>
+        </div>
+        <div class="prob-item">
+          <div class="q-mark">?</div>
+          <div class="q-text">우리 병원 근처 주민들이 몰라요. 동네 인지도를 높이고 싶은데...</div>
+        </div>
+        <div class="prob-item">
+          <div class="q-mark">?</div>
+          <div class="q-text">광고비가 어떻게 쓰이는지 효과를 측정할 수가 없어요</div>
+        </div>
+      </div>
+      <div class="bottom-row">
+        <span class="page-num">2 / 5</span>
+        <span class="logo-sm">UNCLE MANSE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: 솔루션 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 3 · 솔루션</span>
+  <div class="card slide-solution">
+    <div class="content">
+      <div class="sol-tag">SOLUTION · 엉클만세가 한 것</div>
+      <div class="sol-title">단지 내 엘리베이터 게시판<br>+ QR UTM 추적 설치</div>
+      <div class="photo-area">
+        <div class="photo-icon">📸</div>
+        <div class="photo-label">현장 설치 사진으로 교체</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">8</div>
+          <div class="stat-label">설치<br>단지</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">511</div>
+          <div class="stat-label">설치<br>위치</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5,200+</div>
+          <div class="stat-label">도달<br>세대</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: 결과 -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 4 · 결과</span>
+  <div class="card slide-result">
+    <div class="gold-bar"></div>
+    <div class="content">
+      <div class="res-tag">RESULT · 한 달 결과</div>
+      <div class="res-title">숫자로 증명합니다</div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="r-label">QR 스캔</div>
+          <div class="r-num">OOO</div>
+          <div class="r-unit">회 (실측)</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">신규 내원</div>
+          <div class="r-num">OO</div>
+          <div class="r-unit">명</div>
+        </div>
+        <div class="result-item highlight-box">
+          <div class="r-label">광고비 대비 효과</div>
+          <div class="r-num">단지 주민 인지도 확보 + 반복 노출 효과</div>
+          <div class="r-unit">* 실제 데이터로 교체</div>
+        </div>
+      </div>
+      <div class="bottom-row">
+        <span class="page-num">4 / 5</span>
+        <span class="logo-sm">UNCLE MANSE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: CTA -->
+<div class="slide-wrapper">
+  <span class="slide-label">SLIDE 5 · CTA</span>
+  <div class="card slide-cta">
+    <div class="gold-corner"></div>
+    <div class="content">
+      <div class="cta-top">
+        <div class="cta-tag">CONTACT</div>
+        <div class="cta-title">우리 업종에도<br>적용될까요?</div>
+        <div class="cta-sub">병원·학원·음식점·부동산 등<br>무료 상담 후 결정하세요</div>
+      </div>
+      <div class="cta-mid">
+        <div class="cta-contact-item">
+          <div class="ic">📞</div>
+          <span>전화 상담 가능</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="ic">💬</div>
+          <span>카카오 채널 문의</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="ic">🌐</div>
+          <span>unclemanse.com</span>
+        </div>
+      </div>
+      <div class="cta-btn">지금 무료 상담 신청하기 →</div>
+      <div class="logo-bottom">UNCLE MANSE</div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <strong>디자이너 가이드</strong><br>
+  · 슬라이드 크기: 1080 × 1080 px (인스타 정사각형)<br>
+  · 메인 컬러: #111111 (블랙) / 포인트: #F0B429 (골드) / 서브: #0F3460 (네이비)<br>
+  · 폰트: 제목 800 Bold / 본문 400 Regular<br>
+  · Slide 3 사진 영역: 실제 현장 설치 사진으로 교체<br>
+  · Slide 4 숫자 영역: 실제 측정 데이터로 교체 (이안과 ROI 확보 후)<br>
+  · 업종에 따라 Slide 2 질문 문구 변경 가능
+</div>
+
+</body>
+</html>
